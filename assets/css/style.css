@@ -461,6 +461,21 @@ h2 {
   line-height: 1.7;
 }
 
+.notice-highlight {
+  color: var(--award-color);
+  font-weight: 500;
+}
+
+.notice-highlight a {
+  color: var(--award-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.notice-highlight a:hover {
+  opacity: 0.8;
+}
+
 .mission-line {
   margin: 4px 0 14px;
   padding: 10px 14px;

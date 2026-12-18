@@ -34,6 +34,7 @@ window.SITE_CONTENT = {
     paragraphs: [
       `I am an undergraduate student in Electronic Engineering at <strong>Central South University</strong>, advised by Prof. <a href="https://changxu.xyz/" target="_blank" rel="noopener">Chang Xu</a> and Prof. <a href="https://xiusu.github.io/" target="_blank" rel="noopener">Xiu Su</a>. Previously, I was a Research Intern at the <strong>College of AI, Tsinghua University</strong>, advised by Prof. <a href="https://maureenzou.github.io/lab.html" target="_blank" rel="noopener">Xueyan Zou</a>.`,
       `I will soon be joining Prof. <a href="https://www.weiyuliu.com/" target="_blank" rel="noopener">Weiyu Liu</a>'s group at the <strong>National University of Singapore (NUS)</strong> as a Research Intern.`,
+      `<span class="notice-highlight">I am currently applying for Master's programs in Robotics in the U.S. and actively seeking Research Assistant (RA) positions for Fall 2027. Feel free to reach out via <a href="mailto:zhengrongjin255@gmail.com">email</a> if you are interested in my research!</span>`,
     ],
     mission:
       "My primary research goal is to leverage large-scale multimodal data and interaction experience to build generalizable robots capable of learning and performing diverse human skills.",
