@@ -32,7 +32,7 @@ window.SITE_CONTENT = {
 
   about: {
     paragraphs: [
-      `I am a final-year undergraduate student in Electronic Engineering at <strong>Central South University</strong>, advised by Prof. <a href="https://changxu.xyz/" target="_blank" rel="noopener">Chang Xu</a> and Prof. <a href="https://xiusu.github.io/" target="_blank" rel="noopener">Xiu Su</a>. Previously, I was a Research Intern at the <strong>College of AI, Tsinghua University</strong>, advised by Prof. <a href="https://maureenzou.github.io/lab.html" target="_blank" rel="noopener">Xueyan Zou</a>.`,
+      `I am a final-year undergraduate student in Electronic Engineering at <strong>Central South University</strong>, advised by Prof. <a href="https://changxu.xyz/" target="_blank" rel="noopener">Chang Xu</a> and Prof. <a href="https://xiusu.github.io/" target="_blank" rel="noopener">Xiu Su</a>. Previously, I was a Research Intern at the <strong>College of AI, Tsinghua University</strong>, advised by Prof. <a href="https://maureenzou.github.io/index.html" target="_blank" rel="noopener">Xueyan Zou</a>.`,
       `I will soon be joining Prof. <a href="https://www.weiyuliu.com/" target="_blank" rel="noopener">Weiyu Liu</a>'s group at the <strong>National University of Singapore (NUS)</strong> as a Research Intern.`,
       `<span class="notice-highlight">I am currently applying for Master's programs in Robotics in the U.S. and actively seeking Research Assistant (RA) positions for Fall 2027. Feel free to reach out via <a href="mailto:zhengrongjin255@gmail.com">email</a> if you are interested in my research!</span>`,
     ],
@@ -63,7 +63,7 @@ window.SITE_CONTENT = {
     },
     {
       date: "Apr 2026",
-      html: `Joined the <strong>College of AI, Tsinghua University</strong> as a Research Intern, advised by Prof. <a href="https://maureenzou.github.io/lab.html" target="_blank" rel="noopener">Xueyan Zou</a>.`,
+      html: `Joined the <strong>College of AI, Tsinghua University</strong> as a Research Intern, advised by Prof. <a href="https://maureenzou.github.io/index.html" target="_blank" rel="noopener">Xueyan Zou</a>.`,
     },
   ],
 
