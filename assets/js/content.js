@@ -24,7 +24,7 @@ window.SITE_CONTENT = {
     socials: [
       { label: "Email", url: "mailto:zhengrongjin255@gmail.com", icon: "fa-regular fa-envelope" },
       { label: "Google Scholar", url: "https://scholar.google.com/citations?user=QqlkfXkAAAAJ&hl=en", icon: "ai ai-google-scholar" },
-      { label: "GitHub", url: "https://github.com/zrj0114", icon: "fab fa-github" },
+      { label: "GitHub", url: "https://github.com/rongjinzheng", icon: "fab fa-github" },
       { label: "X / Twitter", url: "https://x.com/allenzheng0114", icon: "fab fa-x-twitter" },
       { label: "CV", url: "assets/files/Rongjin_Zheng_CV.pdf", icon: "ai ai-cv" },
     ],

@@ -1,6 +1,6 @@
 # Rongjin Zheng — Academic Homepage
 
-Personal academic homepage hosted via GitHub Pages at https://zrj0114.github.io/.
+Personal academic homepage hosted via GitHub Pages at https://rongjinzheng.github.io/.
 
 ## Structure
 
