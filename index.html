@@ -4,19 +4,24 @@
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rongjin Zheng | Embodied AI &amp; Robotics</title>
+  <title>Rongjin Zheng</title>
+  <link
+    rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>"
+  />
   <meta
     name="description"
     content="Rongjin Zheng — Undergraduate Researcher in Embodied AI, Robot Learning, Dexterous Manipulation, and Tactile Hardware."
   />
 
-  <!-- Apply saved theme before first paint to prevent flash -->
+  <!-- Apply saved theme before first paint (Light / Dark only) -->
   <script>
     try {
       var savedTheme = localStorage.getItem("theme");
-      if (savedTheme === "light" || savedTheme === "dark") {
-        document.documentElement.classList.add(savedTheme);
+      if (savedTheme !== "light" && savedTheme !== "dark") {
+        savedTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       }
+      document.documentElement.classList.add(savedTheme);
     } catch (e) {}
   </script>
 
@@ -76,13 +81,13 @@
           type="button"
           class="mode-btn"
           id="theme-toggle"
-          aria-label="Theme: System (switch to Light)"
-          title="Theme: System (switch to Light)"
+          aria-label="Switch to Dark mode"
+          title="Switch to Dark mode"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 5h16v11H4Z M8 20h8 M12 16v4" />
+            <path d="M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8Z M12 2v2 M12 20v2 M4.93 4.93l1.41 1.41 M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M4.93 19.07l1.41-1.41 M17.66 6.34l1.41-1.41" />
           </svg>
-          <span id="theme-label">System</span>
+          <span id="theme-label">Light</span>
         </button>
       </div>
     </aside>

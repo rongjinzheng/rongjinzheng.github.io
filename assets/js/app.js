@@ -545,30 +545,27 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. Theme Toggle (System -> Light -> Dark + ViewTransition)
+     8. Theme Toggle (Light <-> Dark + ViewTransition)
   ------------------------------------------------------------------------ */
   const ICONS = {
-    system: "M4 5h16v11H4Z M8 20h8 M12 16v4",
     light:
       "M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8Z M12 2v2 M12 20v2 M4.93 4.93l1.41 1.41 M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M4.93 19.07l1.41-1.41 M17.66 6.34l1.41-1.41",
     dark: "M20.5 14.1A8.5 8.5 0 1 1 9.9 3.5a6.6 6.6 0 0 0 10.6 10.6Z",
   };
-  const LABELS = { system: "System", light: "Light", dark: "Dark" };
-  const NEXT = { system: "light", light: "dark", dark: "system" };
+  const LABELS = { light: "Light", dark: "Dark" };
 
   const root = document.documentElement;
   const themeBtn = document.getElementById("theme-toggle");
   const themeLabel = document.getElementById("theme-label");
-  let mode = root.classList.contains("dark")
-    ? "dark"
-    : root.classList.contains("light")
-    ? "light"
-    : "system";
+  let mode = root.classList.contains("dark") ? "dark" : "light";
+  root.classList.remove("light", "dark");
+  root.classList.add(mode);
 
   function syncThemeUI() {
+    const next = mode === "dark" ? "light" : "dark";
     themeBtn.querySelector("path").setAttribute("d", ICONS[mode]);
     themeLabel.textContent = LABELS[mode];
-    const title = `Theme: ${LABELS[mode]} (switch to ${LABELS[NEXT[mode]]})`;
+    const title = `Switch to ${LABELS[next]} mode`;
     themeBtn.title = title;
     themeBtn.setAttribute("aria-label", title);
     demoControllers.forEach((c) => c.redraw && c.redraw());
@@ -577,13 +574,11 @@
 
   themeBtn.addEventListener("click", () => {
     const apply = () => {
-      mode = NEXT[mode];
+      mode = mode === "dark" ? "light" : "dark";
       root.classList.remove("light", "dark");
-      if (mode !== "system") root.classList.add(mode);
+      root.classList.add(mode);
       try {
-        mode === "system"
-          ? localStorage.removeItem("theme")
-          : localStorage.setItem("theme", mode);
+        localStorage.setItem("theme", mode);
       } catch {}
       syncThemeUI();
       if (!reduceMotion) {
@@ -606,7 +601,4 @@
   });
 
   window.addEventListener("resize", () => demoControllers.forEach((c) => c.redraw && c.redraw()));
-  window
-    .matchMedia("(prefers-color-scheme: dark)")
-    .addEventListener("change", () => demoControllers.forEach((c) => c.redraw && c.redraw()));
 })();

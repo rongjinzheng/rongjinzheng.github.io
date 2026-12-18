@@ -11,7 +11,7 @@
  */
 window.SITE_CONTENT = {
   profile: {
-    pageTitle: "Rongjin Zheng | Embodied AI & Robotics",
+    pageTitle: "Rongjin Zheng",
     // 如需开启中英文名轮播（李忆唐同款），改成 ["郑xx", "Rongjin Zheng"] 即可
     names: ["Rongjin Zheng"],
     role: "B.E. Student in Electronic Engineering",
