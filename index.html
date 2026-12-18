@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rongjin Zheng | Embodied AI &amp; Robotics</title>
+  <meta
+    name="description"
+    content="Rongjin Zheng — Undergraduate Researcher in Embodied AI, Robot Learning, Dexterous Manipulation, and Tactile Hardware."
+  />
+
+  <!-- Apply saved theme before first paint to prevent flash -->
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.classList.add(savedTheme);
+      }
+    } catch (e) {}
+  </script>
+
+  <!-- Fonts: Yitang Li's Crimson Pro + Ubuntu Mono paired with Inter & Noto Serif SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&family=Ubuntu+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Academic & Social Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css"
+    crossorigin="anonymous"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    crossorigin="anonymous"
+  />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <!-- Left Sticky Sidebar (Yitang Li style) -->
+    <aside class="sidebar in" style="--i: 0" aria-label="Profile sidebar">
+      <div class="avatar-wrap">
+        <img id="profile-avatar" class="avatar" src="assets/img/avatar.jpg" alt="Rongjin Zheng" />
+      </div>
+
+      <h1 id="profile-name" class="profile-name"></h1>
+      <div id="profile-role" class="profile-role"></div>
+      <div id="profile-affiliation" class="profile-affiliation"></div>
+
+      <button type="button" id="profile-email-btn" class="email-copy" title="Click to copy email">
+        <span id="profile-email"></span>
+        <span id="email-copied-tip" class="copied-tip" aria-live="polite">Copied</span>
+      </button>
+
+      <div id="social-icons" class="social-icons" aria-label="Social links"></div>
+
+      <nav class="sidebar-nav" aria-label="Site sections">
+        <div class="sidebar-nav-label">Explore</div>
+        <a href="#about" class="nav-link active" data-section="about">About Me</a>
+        <a href="#selected" class="nav-link" data-section="selected">Selected Works</a>
+        <a href="#news" class="nav-link" data-section="news">News</a>
+        <a href="#publications" class="nav-link" data-section="publications">Publications</a>
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#awards" class="nav-link" data-section="awards">Honors</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button
+          type="button"
+          class="mode-btn"
+          id="theme-toggle"
+          aria-label="Theme: System (switch to Light)"
+          title="Theme: System (switch to Light)"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 5h16v11H4Z M8 20h8 M12 16v4" />
+          </svg>
+          <span id="theme-label">System</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Right Main Column -->
+    <main class="content">
+      <!-- About Me -->
+      <section id="about" class="section in" style="--i: 1">
+        <h2>About Me</h2>
+        <div id="about-paragraphs" class="prose"></div>
+        <p id="about-mission" class="mission-line"></p>
+
+        <h3 class="sub-heading">Research Interests</h3>
+        <ul id="interests-list" class="interests-list"></ul>
+      </section>
+
+      <!-- Selected Works: First-Author / Co-First Animated Showcase (Jianglong Ye style) -->
+      <section id="selected" class="section">
+        <div class="section-head in" style="--i: 2">
+          <h2>Selected Works</h2>
+          <a href="#publications" class="section-jump">All publications ↓</a>
+        </div>
+        <div id="highlights-grid" class="highlights-grid"></div>
+      </section>
+
+      <!-- News -->
+      <section id="news" class="section in" style="--i: 5">
+        <h2>News</h2>
+        <ul id="news-recent" class="news-list"></ul>
+        <details id="news-older-wrap" class="soft-details news-older">
+          <summary>Older news</summary>
+          <ul id="news-older" class="news-list"></ul>
+        </details>
+      </section>
+
+      <!-- Publications: Default "All" first, "Selected" filters first/co-first author -->
+      <section id="publications" class="section">
+        <div class="section-head in" style="--i: 6">
+          <div class="pub-heading-wrap">
+            <h2>Publications</h2>
+            <span id="pub-legend" class="pub-legend-inline"></span>
+          </div>
+          <div class="view-toggle" role="group" aria-label="Filter publications">
+            <button type="button" class="tg" data-view="all" aria-pressed="true">All</button>
+            <button type="button" class="tg" data-view="sel" aria-pressed="false">Selected</button>
+          </div>
+        </div>
+        <p id="github-summary" class="github-summary pending" aria-live="polite">
+          <i class="fa-solid fa-star" aria-hidden="true"></i>
+          Open-source impact: <strong id="github-star-total"></strong> stars across
+          <span id="github-repo-count"></span> first-author repositories
+        </p>
+
+        <div id="pub-list" class="pub-list"></div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects" class="section">
+        <h2>Projects</h2>
+        <div id="projects-list" class="projects-list"></div>
+      </section>
+
+      <!-- Honors & Awards -->
+      <section id="awards" class="section">
+        <h2>Honors &amp; Awards</h2>
+        <ul id="awards-list" class="awards-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/js/demos.js"></script>
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

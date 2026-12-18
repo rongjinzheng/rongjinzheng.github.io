@@ -1,0 +1,1315 @@
+/* ==========================================================================
+   Personal Academic Homepage — Yitang Li × Jianglong Ye Aesthetic Fusion
+   - Yitang Li DNA: Sticky left sidebar, Crimson Pro editorial serif,
+     academic navy (#043361), warm gold first-author highlight, Explore nav,
+     topic tabs, and GitHub stars summary.
+   - Jianglong Ye DNA: Warm paper canvas (#fbfbfa), 2x2 auto-playing Selected
+     Works showcase with subtle inset edge, blur-to-sharp develop entry,
+     Selected/All 25ms staggered toggle, hover-to-play lazy video thumbnails,
+     and System/Light/Dark View-Transition theme switch.
+   - Added: Refined one-sentence TL;DR on every work.
+   ========================================================================== */
+
+:root {
+  --bg: #fbfbfa;
+  --surface: #ffffff;
+  --surface-soft: rgba(4, 51, 97, 0.036);
+  --surface-hover: rgba(4, 51, 97, 0.085);
+  --tile-bg: #f3f5f8;
+  --ph-bg: #eceef2;
+
+  --brand: #043361;
+  --brand-soft: #2d6396;
+  --link: #1c6ca1;
+  --link-hover: #043361;
+
+  --fg: #1d2229;
+  --fg-body: #494e56;
+  --fg-muted: #707782;
+  --fg-off: #a0a6b0;
+
+  --line: rgba(4, 51, 97, 0.12);
+  --line-strong: rgba(4, 51, 97, 0.28);
+  --edge: rgba(4, 51, 97, 0.06);
+  --edge-hover: rgba(4, 51, 97, 0.22);
+  --media-shadow: 0 4px 14px rgba(4, 51, 97, 0.12), 3px 4px 10px rgba(0, 0, 0, 0.16);
+  --media-shadow-hover: 0 8px 22px rgba(4, 51, 97, 0.18), 3px 5px 12px rgba(0, 0, 0, 0.22);
+
+  --gold-bg: rgba(255, 184, 28, 0.22);
+  --gold-text: #043361;
+  --award-color: #a62b2b;
+
+  --tldr-bg: rgba(4, 51, 97, 0.035);
+  --tldr-border: rgba(4, 51, 97, 0.26);
+  --tldr-tag-bg: rgba(4, 51, 97, 0.09);
+
+  --serif: "Crimson Pro", "Noto Serif SC", Georgia, "Songti SC", serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "Ubuntu Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  color-scheme: light;
+}
+
+:root.dark {
+  --bg: #15171e;
+  --surface: #1c1f29;
+  --surface-soft: rgba(76, 195, 247, 0.065);
+  --surface-hover: rgba(76, 195, 247, 0.14);
+  --tile-bg: #1b1f2b;
+  --ph-bg: #1e222e;
+
+  --brand: #52c4f7;
+  --brand-soft: #8bd9fb;
+  --link: #52c4f7;
+  --link-hover: #9be0ff;
+
+  --fg: #eef1f6;
+  --fg-body: #cfd5df;
+  --fg-muted: #939ba8;
+  --fg-off: #636b78;
+
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(82, 196, 247, 0.42);
+  --edge: rgba(255, 255, 255, 0.07);
+  --edge-hover: rgba(82, 196, 247, 0.34);
+  --media-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 2px 4px 10px rgba(0, 0, 0, 0.35);
+  --media-shadow-hover: 0 10px 26px rgba(0, 0, 0, 0.6), 3px 6px 14px rgba(0, 0, 0, 0.45);
+
+  --gold-bg: rgba(255, 196, 54, 0.18);
+  --gold-text: #ffd46a;
+  --award-color: #ff8e7a;
+
+  --tldr-bg: rgba(82, 196, 247, 0.06);
+  --tldr-border: rgba(82, 196, 247, 0.38);
+  --tldr-tag-bg: rgba(82, 196, 247, 0.14);
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --bg: #15171e;
+    --surface: #1c1f29;
+    --surface-soft: rgba(76, 195, 247, 0.065);
+    --surface-hover: rgba(76, 195, 247, 0.14);
+    --tile-bg: #1b1f2b;
+    --ph-bg: #1e222e;
+
+    --brand: #52c4f7;
+    --brand-soft: #8bd9fb;
+    --link: #52c4f7;
+    --link-hover: #9be0ff;
+
+    --fg: #eef1f6;
+    --fg-body: #cfd5df;
+    --fg-muted: #939ba8;
+    --fg-off: #636b78;
+
+    --line: rgba(255, 255, 255, 0.1);
+    --line-strong: rgba(82, 196, 247, 0.42);
+    --edge: rgba(255, 255, 255, 0.07);
+    --edge-hover: rgba(82, 196, 247, 0.34);
+    --media-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 2px 4px 10px rgba(0, 0, 0, 0.35);
+    --media-shadow-hover: 0 10px 26px rgba(0, 0, 0, 0.6), 3px 6px 14px rgba(0, 0, 0, 0.45);
+
+    --gold-bg: rgba(255, 196, 54, 0.18);
+    --gold-text: #ffd46a;
+    --award-color: #ff8e7a;
+
+    --tldr-bg: rgba(82, 196, 247, 0.06);
+    --tldr-border: rgba(82, 196, 247, 0.38);
+    --tldr-tag-bg: rgba(82, 196, 247, 0.14);
+
+    color-scheme: dark;
+  }
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg-body);
+  font-family: var(--serif);
+  font-size: 16.5px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+a:hover {
+  color: var(--link-hover);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  color: var(--brand);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.55rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Two-Column Layout (Yitang Li Minimal Light structure) ---------- */
+.wrapper {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 52px 28px 72px;
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  gap: 54px;
+  align-items: start;
+}
+
+/* ---------- Left Sticky Sidebar ---------- */
+.sidebar {
+  position: sticky;
+  top: 48px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.avatar-wrap {
+  width: 126px;
+  height: 126px;
+  border-radius: 50%;
+  padding: 4px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  margin-bottom: 16px;
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 35%;
+  display: block;
+}
+
+.profile-name {
+  font-size: 1.72rem;
+  font-weight: 500;
+  min-height: 2.15rem;
+  margin-bottom: 6px;
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.profile-name.fading {
+  opacity: 0;
+  transform: translateY(-3px);
+}
+
+.profile-role {
+  font-size: 1.05rem;
+  color: var(--fg);
+  line-height: 1.35;
+}
+
+.profile-affiliation {
+  font-size: 0.98rem;
+  color: var(--fg-body);
+  margin-bottom: 8px;
+}
+
+.profile-affiliation a {
+  color: inherit;
+  border-bottom: 1px solid transparent;
+}
+
+.profile-affiliation a:hover {
+  color: var(--brand);
+  border-bottom-color: var(--line-strong);
+}
+
+.email-copy {
+  position: relative;
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  color: var(--fg-muted);
+  padding: 3px 8px;
+  border-radius: 5px;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.email-copy:hover {
+  background: var(--surface-soft);
+  color: var(--brand);
+}
+
+.copied-tip {
+  position: absolute;
+  left: 50%;
+  top: -26px;
+  transform: translateX(-50%) translateY(4px);
+  background: var(--brand);
+  color: var(--bg);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.email-copy.copied .copied-tip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Social icons */
+.social-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 16px 0 22px;
+}
+
+.social-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--brand);
+  font-size: 1.08rem;
+  transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.social-icons a:hover {
+  transform: scale(1.16);
+  background: var(--surface-soft);
+  color: var(--brand);
+}
+
+.social-icons .ai-google-scholar { font-size: 1.2rem; }
+.social-icons .ai-cv { font-size: 1.24rem; }
+
+/* Explore Sidebar Nav (Yitang Li signature style + active scroll-spy) */
+.sidebar-nav {
+  width: 100%;
+  max-width: 194px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sidebar-nav-label {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand);
+  text-align: left;
+  padding: 0 0 6px 4px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sidebar-nav .nav-link {
+  display: block;
+  text-align: left;
+  font-size: 0.96rem;
+  line-height: 1.25;
+  color: var(--fg-muted);
+  background: var(--surface-soft);
+  border-left: 3px solid var(--line);
+  border-radius: 0 6px 6px 0;
+  padding: 7px 10px 7px 13px;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, padding-left 0.16s ease;
+}
+
+.sidebar-nav .nav-link:hover,
+.sidebar-nav .nav-link.active {
+  background: var(--surface-hover);
+  border-left-color: var(--brand);
+  color: var(--brand);
+  padding-left: 16px;
+}
+
+.sidebar-nav .nav-link.active {
+  font-weight: 600;
+}
+
+/* Theme switch button (Jianglong Ye style) */
+.sidebar-footer {
+  margin-top: 22px;
+}
+
+.mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--fg-muted);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.mode-btn:hover {
+  color: var(--brand);
+  border-color: var(--line-strong);
+  background: var(--surface-soft);
+}
+
+.mode-btn:active,
+.tg:active {
+  transform: scale(0.94);
+}
+
+/* ---------- Main Content ---------- */
+.content {
+  min-width: 0;
+}
+
+.section {
+  scroll-margin-top: 32px;
+}
+
+.section + .section {
+  margin-top: 50px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.section-title-group {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.section-subtitle {
+  font-family: var(--sans);
+  font-size: 12.5px;
+  color: var(--fg-muted);
+}
+
+.section-jump {
+  font-family: var(--sans);
+  font-size: 12.5px;
+  color: var(--fg-muted);
+  white-space: nowrap;
+}
+
+.section-jump:hover {
+  color: var(--brand);
+}
+
+/* About Me */
+.prose p {
+  margin: 0 0 14px;
+  line-height: 1.7;
+}
+
+.mission-line {
+  margin: 4px 0 14px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--brand);
+  background: var(--surface-soft);
+  border-radius: 0 7px 7px 0;
+  color: var(--fg);
+  font-weight: 500;
+  line-height: 1.58;
+}
+
+.soft-details {
+  margin: 10px 0 18px;
+}
+
+.soft-details summary {
+  font-size: 0.96rem;
+  color: var(--fg-muted);
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.15s ease;
+}
+
+.soft-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.soft-details summary::before {
+  content: "▸";
+  display: inline-block;
+  font-size: 0.85em;
+  transition: transform 0.2s ease;
+  color: var(--brand);
+}
+
+.soft-details[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.soft-details summary:hover {
+  color: var(--brand);
+}
+
+.details-body {
+  margin-top: 8px;
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+  font-size: 0.98rem;
+  color: var(--fg-body);
+}
+
+.sub-heading {
+  font-size: 1.18rem;
+  margin: 26px 0 10px;
+  font-weight: 600;
+}
+
+.interests-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.interests-list li {
+  margin-bottom: 6px;
+}
+
+/* ---------- Selected Works: Animated Showcase (Jianglong Ye style) ---------- */
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 18px;
+}
+
+.highlights-grid[data-count="1"] {
+  grid-template-columns: minmax(0, 420px);
+}
+
+/* Symmetrical 3-column showcase when there are 3 first/co-first-author works */
+.highlights-grid[data-count="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 15px;
+}
+
+.highlights-grid[data-count="3"] .highlight-title {
+  font-size: 1.02rem;
+}
+
+.highlights-grid[data-count="3"] .highlight-tldr {
+  font-size: 12.2px;
+}
+
+.highlight-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: inherit;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--tile-bg);
+  box-shadow: var(--media-shadow);
+  transition: box-shadow 0.28s ease;
+}
+
+.highlight-tile:hover .frame {
+  box-shadow: var(--media-shadow-hover);
+}
+
+.frame video,
+.frame img,
+.frame canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Jianglong Ye signature hover: no tacky zoom; inset edge firms up gracefully */
+.frame::after,
+.th::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--edge);
+  pointer-events: none;
+  transition: box-shadow 0.28s ease;
+}
+
+.highlight-tile:hover .frame::after,
+.pub-row:hover .th::after {
+  box-shadow: inset 0 0 0 1.25px var(--edge-hover);
+}
+
+.frame-venue {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  z-index: 2;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  background: rgba(4, 51, 97, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 2px 8px;
+  border-radius: 5px;
+}
+
+.highlight-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 2px;
+}
+
+.highlight-title {
+  font-family: var(--serif);
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--fg);
+  line-height: 1.3;
+  transition: color 0.18s ease;
+}
+
+.highlight-tile:hover .highlight-title {
+  color: var(--brand);
+}
+
+.highlight-tldr {
+  font-family: var(--sans);
+  font-size: 12.6px;
+  line-height: 1.48;
+  color: var(--fg-muted);
+  margin: 0;
+}
+
+/* ---------- News ---------- */
+.news-list {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.news-list li {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+}
+
+.news-date {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--brand);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.news-older {
+  margin-top: 10px;
+}
+
+/* ---------- Publications (Yitang Li Tabs/Stars + Jianglong Selected/All & Hover Clip + TL;DR) ---------- */
+.pub-heading-wrap {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.pub-legend-inline {
+  font-family: var(--sans);
+  font-size: 12.2px;
+  color: var(--fg-muted);
+}
+
+.github-summary {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: -8px 0 12px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  color: var(--fg-muted);
+}
+
+.github-summary.pending {
+  display: none;
+}
+
+.github-summary .fa-star {
+  color: #c88f12;
+  font-size: 11.5px;
+}
+
+.github-summary strong {
+  color: var(--brand);
+}
+
+.view-toggle {
+  display: inline-flex;
+  gap: 14px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.tg {
+  position: relative;
+  padding-bottom: 2px;
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.tg[aria-pressed="true"] {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.tg[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background: var(--brand);
+  border-radius: 2px;
+}
+
+.tg[aria-pressed="false"] {
+  color: var(--fg-off);
+}
+
+.tg:hover {
+  color: var(--brand);
+}
+
+/* Topic Tabs (Yitang Li style) */
+.pub-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  border-bottom: 1px solid var(--line);
+  margin: 6px 0 6px;
+}
+
+.pub-tab {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-muted);
+  padding: 0 0 8px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.pub-tab:hover {
+  color: var(--brand);
+}
+
+.pub-tab.active {
+  color: var(--brand);
+  border-bottom-color: var(--brand);
+  font-weight: 600;
+}
+
+/* Publication rows (Yitang Li clean spacing, no divider lines, no left year column) */
+.pub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pub-row {
+  display: grid;
+  grid-template-columns: 215px minmax(0, 1fr);
+  gap: 22px;
+  padding: 14px 4px;
+  align-items: start;
+  border-radius: 8px;
+  transition: background-color 0.35s ease;
+}
+
+.pub-row.just-targeted {
+  background: var(--surface-soft);
+}
+
+.pub-row.hidden-row {
+  display: none;
+}
+
+/* Hover-to-play Thumbnail (Yitang Li diffused shadow + Jianglong Ye lazy video fade) */
+.th {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--ph-bg);
+  box-shadow: var(--media-shadow);
+  transition: box-shadow 0.28s ease;
+}
+
+.pub-row:hover .th {
+  box-shadow: var(--media-shadow-hover);
+}
+
+.th img,
+.th video,
+.th canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.frame.fit-contain,
+.th.fit-contain {
+  background: #ffffff;
+  padding: 4px;
+}
+
+.frame.fit-contain img,
+.th.fit-contain img {
+  object-fit: contain;
+}
+
+.th .clip-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.th.on .clip-layer {
+  opacity: 1;
+}
+
+.th-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 3;
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(4, 51, 97, 0.85);
+  padding: 1.5px 6.5px;
+  border-radius: 4px;
+  line-height: 1.35;
+}
+
+.th-motion-dot {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  z-index: 3;
+  width: 21px;
+  height: 21px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(4, 51, 97, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  color: #ffffff;
+  font-size: 8px;
+  backdrop-filter: blur(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.th.on .th-motion-dot {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+/* Details column */
+.pub-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pub-title {
+  font-size: 1.07rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--fg);
+}
+
+.pub-title a {
+  color: var(--fg);
+}
+
+.pub-title a:hover {
+  color: var(--brand);
+}
+
+.pub-authors {
+  font-size: 0.94rem;
+  line-height: 1.48;
+  color: var(--fg-muted);
+}
+
+.first-author-highlight {
+  background: var(--gold-bg);
+  color: var(--gold-text);
+  font-weight: 700;
+  border-radius: 3px;
+  padding: 0 0.16rem;
+}
+
+.me-author {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.pub-venue {
+  font-size: 0.93rem;
+  font-style: italic;
+  color: var(--fg-body);
+}
+
+.pub-award {
+  display: inline-block;
+  font-style: normal;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--award-color);
+  margin-left: 6px;
+}
+
+/* One-Sentence TL;DR Callout */
+.pub-tldr {
+  margin: 3px 0 4px;
+  padding: 5px 10px;
+  border-left: 2px solid var(--tldr-border);
+  background: var(--tldr-bg);
+  border-radius: 0 6px 6px 0;
+  font-family: var(--sans);
+  font-size: 12.6px;
+  line-height: 1.5;
+  color: var(--fg-body);
+}
+
+.tldr-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--brand);
+  background: var(--tldr-tag-bg);
+  padding: 0 5px;
+  border-radius: 3px;
+  margin-right: 6px;
+  letter-spacing: 0.02em;
+}
+
+/* Links / Buttons (Yitang Li crisp bordered pills) */
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.pub-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--fg);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  padding: 3px 8px;
+  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.pub-btn:hover,
+.pub-btn[aria-expanded="true"] {
+  color: var(--brand);
+  border-color: var(--brand);
+  background: var(--surface-soft);
+}
+
+.pub-btn.github-stars.pending {
+  display: none;
+}
+
+.pub-btn .fa-star {
+  color: #c88f12;
+  font-size: 10.5px;
+}
+
+.pub-btn.muted-btn {
+  color: var(--fg-muted);
+  border-color: var(--line);
+  cursor: default;
+}
+
+.pub-btn.muted-btn:hover {
+  color: var(--fg-muted);
+  border-color: var(--line);
+  background: transparent;
+}
+
+/* Hardware & Engineering Projects */
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.project-card {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brand);
+  border-radius: 0 8px 8px 0;
+  background: var(--surface);
+}
+
+.project-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.project-title {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.project-year {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--brand);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.project-tldr {
+  margin: 0 0 8px;
+  font-family: var(--sans);
+  font-size: 12.6px;
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+
+.project-bullets {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.96rem;
+  line-height: 1.56;
+}
+
+.project-bullets li {
+  margin-bottom: 4px;
+}
+
+.project-bullets li:last-child {
+  margin-bottom: 0;
+}
+
+/* Expandable BibTeX drawer */
+.bibtex-box {
+  margin-top: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 10px 12px;
+  display: none;
+  position: relative;
+}
+
+.bibtex-box.open {
+  display: block;
+}
+
+.bibtex-box pre {
+  margin: 0;
+  padding-right: 54px;
+  font-family: var(--mono);
+  font-size: 11.8px;
+  line-height: 1.5;
+  color: var(--fg-body);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.bibtex-copy {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--fg-muted);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 4px;
+  padding: 2px 7px;
+}
+
+.bibtex-copy:hover {
+  color: var(--brand);
+  border-color: var(--brand);
+}
+
+.pub-legend {
+  margin: 14px 0 0;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+
+/* ---------- Awards & Services ---------- */
+.awards-list,
+.services-list {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.awards-list li {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+}
+
+.award-year {
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  color: var(--brand);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.award-detail {
+  color: var(--fg-muted);
+  font-size: 0.94rem;
+}
+
+.services-list li {
+  position: relative;
+  padding-left: 14px;
+}
+
+.services-list li::before {
+  content: "·";
+  position: absolute;
+  left: 2px;
+  color: var(--brand);
+  font-weight: 700;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  margin-top: 56px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+
+/* ---------- Jianglong Ye Entry & Darkroom Develop Animations ---------- */
+.in {
+  animation: riseIn 0.48s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.frame video,
+.frame canvas,
+.th img,
+.th canvas {
+  animation: develop 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 45ms + 70ms);
+}
+
+@keyframes develop {
+  from {
+    opacity: 0;
+    filter: blur(7px);
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.28s;
+  animation-timing-function: ease;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .wrapper {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 32px 20px 56px;
+  }
+
+  .sidebar {
+    position: static;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 24px;
+  }
+
+  .sidebar-nav {
+    max-width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .sidebar-nav-label {
+    display: none;
+  }
+
+  .sidebar-nav .nav-link {
+    border-left: 0;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.88rem;
+  }
+
+  .sidebar-nav .nav-link:hover,
+  .sidebar-nav .nav-link.active {
+    padding-left: 12px;
+    border-color: var(--brand);
+  }
+}
+
+@media (max-width: 640px) {
+  .highlights-grid,
+  .highlights-grid[data-count="3"] {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .pub-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .th {
+    max-width: 300px;
+  }
+
+  .news-list li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .in,
+  .frame video,
+  .frame canvas,
+  .th img,
+  .th canvas {
+    animation: none !important;
+  }
+  .tg,
+  .mode-btn,
+  .th .clip-layer {
+    transition: none !important;
+  }
+}
