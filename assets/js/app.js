@@ -161,6 +161,12 @@
         if (a.role === "me") {
           return `<span class="me-author">${escapeHtml(a.name)}</span>`;
         }
+        if (a.url) {
+          const m = String(a.name || "").match(/^(.*?)([*†§]+)$/);
+          const baseName = m ? m[1] : a.name;
+          const suffix = m ? m[2] : "";
+          return `<a class="author-link" href="${escapeHtml(a.url)}" target="_blank" rel="noopener">${escapeHtml(baseName)}</a>${escapeHtml(suffix)}`;
+        }
         return escapeHtml(a.name);
       })
       .join(", ");

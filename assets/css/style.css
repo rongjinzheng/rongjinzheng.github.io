@@ -938,6 +938,18 @@ h2 {
   color: var(--fg-muted);
 }
 
+.pub-authors a.author-link {
+  color: inherit;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.5px;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.pub-authors a.author-link:hover {
+  color: var(--brand);
+  border-bottom-color: var(--brand);
+}
+
 .first-author-highlight {
   background: var(--gold-bg);
   color: var(--gold-text);
