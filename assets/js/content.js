@@ -58,10 +58,6 @@ window.SITE_CONTENT = {
       html: `Two papers — <a href="#pub-dexmuse"><strong>DexMuse</strong></a> (co-first author) and <a href="#pub-elephant"><strong>Elephant</strong></a> — are accepted to <strong>ICLR 2027</strong>!`,
     },
     {
-      date: "Sep 2026",
-      html: `<a href="#pub-roboguardian"><strong>RoboGuardian</strong></a> is accepted to <strong>DAI 2026 (Oral)</strong>!`,
-    },
-    {
       date: "Apr 2026",
       html: `Joined the <strong>College of AI, Tsinghua University</strong> as a Research Intern, advised by Prof. <a href="https://maureenzou.github.io/index.html" target="_blank" rel="noopener">Xueyan Zou</a>.`,
     },
