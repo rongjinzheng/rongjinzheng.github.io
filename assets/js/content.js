@@ -96,7 +96,7 @@ window.SITE_CONTENT = {
           { name: "Ningyue Wang", role: "" },
           { name: "Yuxuan Xu", role: "" },
           { name: "Jiaqi Li", role: "" },
-          { name: "Xiaokang Sun", role: "" },
+          { name: "Xiaokang Sun", role: "", url: "https://studeas.github.io/" },
           { name: "Xueyan Zou", role: "", url: "https://maureenzou.github.io/index.html" },
         ],
         venue: "International Conference on Learning Representations (ICLR), 2027.",
